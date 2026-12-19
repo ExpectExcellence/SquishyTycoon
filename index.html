@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Squishy Tycoon | Classic Squishies, Trendy Squishies &amp; Sensory Fidgets</title>
+  <style>
+    :root {
+      --pink-light: #ffe4f1;
+      --pink-mid: #ff99cc;
+      --pink-hot: #ff3399;
+      --pink-dark: #cc0066;
+      --white: #ffffff;
+      --text-dark: #4a1533;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #ffd6eb;
+      /* Cute Cartoon Flower Doodle Pattern */
+      background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg opacity='0.55'%3E%3Cg transform='translate(38,38)'%3E%3Ccircle cx='0' cy='-12' r='8' fill='%23ffffff' stroke='%23ff66b2' stroke-width='2.5'/%3E%3Ccircle cx='11.4' cy='-3.7' r='8' fill='%23ffffff' stroke='%23ff66b2' stroke-width='2.5'/%3E%3Ccircle cx='7.1' cy='9.7' r='8' fill='%23ffffff' stroke='%23ff66b2' stroke-width='2.5'/%3E%3Ccircle cx='-7.1' cy='9.7' r='8' fill='%23ffffff' stroke='%23ff66b2' stroke-width='2.5'/%3E%3Ccircle cx='-11.4' cy='-3.7' r='8' fill='%23ffffff' stroke='%23ff66b2' stroke-width='2.5'/%3E%3Ccircle cx='0' cy='0' r='7' fill='%23ffe066' stroke='%23ff66b2' stroke-width='2.5'/%3E%3Ccircle cx='-2.2' cy='-1' r='1.1' fill='%234a1533'/%3E%3Ccircle cx='2.2' cy='-1' r='1.1' fill='%234a1533'/%3E%3Cpath d='M-2,2 Q0,4 2,2' fill='none' stroke='%234a1533' stroke-width='1.2' stroke-linecap='round'/%3E%3C/g%3E%3Cg transform='translate(118,118) rotate(20)'%3E%3Ccircle cx='0' cy='-11' r='7.5' fill='%23ff99cc' stroke='%23ff3399' stroke-width='2.5'/%3E%3Ccircle cx='10.5' cy='-3.4' r='7.5' fill='%23ff99cc' stroke='%23ff3399' stroke-width='2.5'/%3E%3Ccircle cx='6.5' cy='8.9' r='7.5' fill='%23ff99cc' stroke='%23ff3399' stroke-width='2.5'/%3E%3Ccircle cx='-6.5' cy='8.9' r='7.5' fill='%23ff99cc' stroke='%23ff3399' stroke-width='2.5'/%3E%3Ccircle cx='-10.5' cy='-3.4' r='7.5' fill='%23ff99cc' stroke='%23ff3399' stroke-width='2.5'/%3E%3Ccircle cx='0' cy='0' r='6.5' fill='%23fff099' stroke='%23ff3399' stroke-width='2.5'/%3E%3C/g%3E%3Cg transform='translate(122,36)'%3E%3Ccircle cx='0' cy='-7' r='4.5' fill='%23ffffff'/%3E%3Ccircle cx='7' cy='0' r='4.5' fill='%23ffffff'/%3E%3Ccircle cx='0' cy='7' r='4.5' fill='%23ffffff'/%3E%3Ccircle cx='-7' cy='0' r='4.5' fill='%23ffffff'/%3E%3Ccircle cx='0' cy='0' r='4' fill='%23ff80bf'/%3E%3C/g%3E%3Cg transform='translate(40,122)'%3E%3Cpath d='M0,-8 Q2,-2 8,0 Q2,2 0,8 Q-2,2 -8,0 Q-2,-2 0,-8 Z' fill='%23ffffff'/%3E%3C/g%3E%3Ccircle cx='80' cy='80' r='3' fill='%23ff80bf'/%3E%3Ccircle cx='15' cy='85' r='2.5' fill='%23ffffff'/%3E%3Ccircle cx='145' cy='75' r='2.5' fill='%23ffffff'/%3E%3C/g%3E%3C/svg%3E"),
+        linear-gradient(180deg, #ffd1e8 0%, #ffeaf4 50%, #ffd1e8 100%);
+      background-repeat: repeat, no-repeat;
+      background-attachment: fixed;
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
+
+    /* Navigation */
+    nav {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      padding: 15px 5%;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 4px 15px rgba(255, 51, 153, 0.15);
+    }
+
+    .nav-logo {
+      font-family: 'Arial Rounded MT Bold', 'Comic Sans MS', sans-serif;
+      font-weight: 900;
+      font-size: 1.8rem;
+      color: var(--pink-hot);
+      text-shadow: 2px 2px 0px #ffb3d9;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-dark);
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 50px;
+      transition: all 0.2s;
+      font-size: 0.96rem;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active-link {
+      background: var(--pink-light);
+      color: var(--pink-hot);
+    }
+
+    /* Bubble Title Header */
+    .brand-header {
+      text-align: center;
+      padding: 40px 20px 25px;
+    }
+
+    .bubble-title {
+      font-family: 'Arial Rounded MT Bold', 'Comic Sans MS', sans-serif;
+      font-weight: 900;
+      font-size: clamp(2.8rem, 7vw, 5.2rem);
+      color: #ff66b2;
+      -webkit-text-stroke: 3px var(--white);
+      text-shadow:
+        0 6px 0 #d92682,
+        0 12px 20px rgba(204, 0, 102, 0.3);
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+    }
+
+    .tagline {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--pink-dark);
+      background: var(--white);
+      display: inline-block;
+      padding: 10px 26px;
+      border-radius: 50px;
+      box-shadow: 0 4px 12px rgba(255, 51, 153, 0.15);
+    }
+
+    /* Sections Container */
+    section {
+      max-width: 1120px;
+      margin: 30px auto;
+      padding: 38px 28px;
+      background: rgba(255, 255, 255, 0.93);
+      border-radius: 30px;
+      box-shadow: 0 8px 25px rgba(255, 51, 153, 0.14);
+      border: 3px solid var(--white);
+    }
+
+    h2 {
+      font-family: 'Arial Rounded MT Bold', 'Comic Sans MS', sans-serif;
+      font-weight: 900;
+      font-size: 2.1rem;
+      color: var(--pink-hot);
+      text-align: center;
+      margin-bottom: 16px;
+      text-shadow: 2px 2px 0px #ffd6eb;
+    }
+
+    .about-text {
+      text-align: center;
+      max-width: 750px;
+      margin: 0 auto;
+      font-size: 1.12rem;
+    }
+
+    /* Home Page Collection Cards */
+    .toy-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+      margin-top: 25px;
+    }
+
+    .toy-card-link {
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+
+    .toy-card {
+      background: var(--pink-light);
+      border-radius: 22px;
+      padding: 30px 22px;
+      text-align: center;
+      border: 3px solid var(--white);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .toy-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 24px rgba(255, 51, 153, 0.22);
+      border-color: var(--pink-mid);
+    }
+
+    .toy-icon {
+      font-size: 3.5rem;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .toy-card h3 {
+      font-family: 'Arial Rounded MT Bold', 'Comic Sans MS', sans-serif;
+      font-weight: 800;
+      color: var(--pink-dark);
+      margin-bottom: 8px;
+      font-size: 1.4rem;
+    }
+
+    .card-cta {
+      display: inline-block;
+      margin-top: 16px;
+      background: var(--white);
+      color: var(--pink-hot);
+      font-weight: 800;
+      padding: 8px 20px;
+      border-radius: 50px;
+      font-size: 0.95rem;
+      box-shadow: 0 3px 10px rgba(255, 51, 153, 0.14);
+    }
+
+    /* STOREFRONT PRODUCT GRID */
+    .store-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 24px;
+      margin-top: 28px;
+    }
+
+    .product-card {
+      background: var(--pink-light);
+      border-radius: 24px;
+      padding: 20px;
+      text-align: center;
+      border: 3px solid var(--white);
+      box-shadow: 0 6px 18px rgba(255, 51, 153, 0.12);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 24px rgba(255, 51, 153, 0.22);
+    }
+
+    .product-img-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: var(--white);
+      border-radius: 18px;
+      overflow: hidden;
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 2px dashed var(--pink-mid);
+    }
+
+    .product-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .product-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: var(--pink-hot);
+      color: var(--white);
+      font-weight: 800;
+      font-size: 0.8rem;
+      padding: 4px 12px;
+      border-radius: 50px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+
+    .placeholder-icon {
+      font-size: 3rem;
+      margin-bottom: 6px;
+    }
+
+    .placeholder-label {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--pink-hot);
+      padding: 0 10px;
+    }
+
+    .product-title {
+      font-family: 'Arial Rounded MT Bold', 'Comic Sans MS', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--pink-dark);
+      margin-bottom: 6px;
+    }
+
+    .product-desc {
+      font-size: 0.95rem;
+      color: var(--text-dark);
+      margin-bottom: 12px;
+    }
+
+    .product-price {
+      font-family: 'Arial Rounded MT Bold', 'Comic Sans MS', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: var(--pink-hot);
+      margin-bottom: 14px;
+    }
+
+    .buy-btn {
+      display: block;
+      width: 100%;
+      background: linear-gradient(135deg, #ff66b2, #ff3399);
+      color: var(--white);
+      font-family: 'Arial Rounded MT Bold', 'Comic Sans MS', sans-serif;
+      font-weight: 900;
+      font-size: 1.05rem;
+      padding: 12px 18px;
+      border-radius: 50px;
+      text-decoration: none;
+      border: 2px solid var(--white);
+      box-shadow: 0 4px 12px rgba(255, 51, 153, 0.25);
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .buy-btn:hover {
+      transform: scale(1.03);
+      opacity: 0.95;
+    }
+
+    /* Get Connected Social Hub */
+    .connect-intro {
+      text-align: center;
+      max-width: 650px;
+      margin: 0 auto 26px;
+      font-size: 1.1rem;
+      color: var(--text-dark);
+    }
+
+    .social-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .social-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: linear-gradient(135deg, #ff66b2, #ff3399);
+      color: var(--white);
+      font-family: 'Arial Rounded MT Bold', 'Comic Sans MS', sans-serif;
+      font-weight: 900;
+      font-size: 1.1rem;
+      padding: 16px 22px;
+      border-radius: 50px;
+      text-decoration: none;
+      border: 3px solid var(--white);
+      box-shadow: 0 6px 16px rgba(255, 51, 153, 0.25);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .social-btn:hover {
+      transform: translateY(-4px) scale(1.03);
+      box-shadow: 0 10px 22px rgba(255, 51, 153, 0.35);
+    }
+
+    /* Testimony Section Styling */
+    .testimony-wrapper {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .testimony-badge {
+      display: inline-block;
+      background: var(--pink-light);
+      color: var(--pink-dark);
+      font-weight: 800;
+      padding: 6px 18px;
+      border-radius: 50px;
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+    }
+
+    .testimony-body p {
+      font-size: 1.15rem;
+      margin-bottom: 20px;
+      color: var(--text-dark);
+      line-height: 1.75;
+    }
+
+    .testimony-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .scripture-box {
+      background: linear-gradient(135deg, #ffe4f1, #fff0f7);
+      border-left: 6px solid var(--pink-hot);
+      border-radius: 18px;
+      padding: 20px 24px;
+      margin: 24px 0;
+      font-size: 1.15rem;
+      font-style: italic;
+      color: var(--pink-dark);
+      box-shadow: 0 4px 12px rgba(255, 51, 153, 0.1);
+    }
+
+    .scripture-ref {
+      display: block;
+      margin-top: 8px;
+      font-style: normal;
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--pink-hot);
+    }
+
+    /* YouTube Showcase */
+    .youtube-box {
+      background: linear-gradient(135deg, #ff66b2, #ff3399);
+      color: var(--white);
+      border-radius: 22px;
+      padding: 35px;
+      text-align: center;
+    }
+
+    .youtube-box h3 {
+      font-family: 'Arial Rounded MT Bold', 'Comic Sans MS', sans-serif;
+      font-weight: 900;
+      font-size: 1.85rem;
+      margin-bottom: 10px;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 15px;
+      background: var(--white);
+      color: var(--pink-hot);
+      font-family: 'Arial Rounded MT Bold', 'Comic Sans MS', sans-serif;
+      font-weight: 900;
+      font-size: 1.1rem;
+      padding: 12px 30px;
+      border-radius: 50px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+      transition: transform 0.2s;
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+    }
+
+    /* Contact Form */
+    .contact-form {
+      max-width: 600px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 15px;
+      border: 2px solid var(--pink-mid);
+      font-family: inherit;
+      font-size: 1rem;
+      outline: none;
+    }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      border-color: var(--pink-hot);
+    }
+
+    .contact-form .btn {
+      background: var(--pink-hot);
+      color: var(--white);
+      align-self: center;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 30px 20px;
+      font-weight: 700;
+      color: var(--pink-dark);
+    }
+
+    @media (max-width: 640px) {
+      section {
+        margin: 24px 14px;
+        padding: 30px 20px;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="nav-logo">Squishy Tycoon</a>
+    <div class="nav-links">
+      <a href="index.html" class="active-link">Home</a>
+      <a href="classic.html">Classic Squishies</a>
+      <a href="trendy.html">Trendy Squishies</a>
+      <a href="sensory.html">Sensory Fidgets</a>
+      <a href="index.html#testimony">My Testimony</a>
+      <a href="index.html#connect">Get Connected</a>
+    </div>
+  </nav>
+
+  <header class="brand-header">
+    <h1 class="bubble-title">Squishy Tycoon</h1>
+    <p class="tagline">✨ Classic Squishies, Trendy Squishies &amp; Sensory Fidgets ✨</p>
+  </header>
+
+  <section id="about">
+    <h2>About Squishy Tycoon</h2>
+    <p class="about-text">
+      Welcome to the official home of <strong>Squishy Tycoon</strong>! Built on faith, family, and a love for all things fun, 
+      we bring the softest, stretchiest, and most satisfying squishies and fidgets to collectors everywhere.
+    </p>
+  </section>
+
+  <section id="favorites">
+    <h2>Shop Our Collections</h2>
+    <div class="toy-grid">
+      <a href="classic.html" class="toy-card-link">
+        <div class="toy-card">
+          <div>
+            <span class="toy-icon">🩷</span>
+            <h3>Classic Squishies</h3>
+            <p>Timeless, ultra-soft, slow-rising foam squishies made for endless squeezing.</p>
+          </div>
+          <div>
+            <span class="card-cta">Shop Classic Squishies →</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="trendy.html" class="toy-card-link">
+        <div class="toy-card">
+          <div>
+            <span class="toy-icon">✨</span>
+            <h3>Trendy Squishies</h3>
+            <p>The newest viral drops, glossy jumbos, and must-have collector squishies.</p>
+          </div>
+          <div>
+            <span class="card-cta">Shop Trendy Squishies →</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="sensory.html" class="toy-card-link">
+        <div class="toy-card">
+          <div>
+            <span class="toy-icon">🫧</span>
+            <h3>Sensory Fidgets</h3>
+            <p>Satisfying poppers, tangles, and pocket fidgets to keep your hands busy all day.</p>
+          </div>
+          <div>
+            <span class="card-cta">Shop Sensory Fidgets →</span>
+          </div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <section id="testimony">
+    <div class="testimony-wrapper">
+      <div style="text-align: center;">
+        <span class="testimony-badge">✝️ Faith &amp; Purpose</span>
+        <h2>My Testimony: How Squishy Tycoon Was Born</h2>
+      </div>
+
+      <div class="testimony-body">
+        <p>
+          My greatest gifts from the Lord are my children—yet at first, the idea of being a stay-at-home mom felt overwhelming to me. Growing up watching my mother work two to three jobs instilled in me a fierce work ethic and a determination never to rely on anyone else. Stepping away from a traditional paycheck to care for our home and children initially felt like asking for a handout.
+        </p>
+
+        <p>
+          Little did I know, that season was the beginning of something only Christ could build.
+        </p>
+
+        <p>
+          I watched my husband slowly build his business from the ground up, holding steadfast to his faith through every challenge. Through his journey, I witnessed firsthand what unwavering faith in Jesus Christ can accomplish. Although the transition was an intense battle at first, the power of Christ carried me through. Today, I stand proudly as a business owner, a wife, a mother, and a woman of God.
+        </p>
+
+        <p>
+          As I watched my husband step out in faith for his business, I felt inspired to believe for a vision of my own—one where I could witness the power of Christ move in my life the very same way.
+        </p>
+
+        <div class="scripture-box">
+          “For the kingdom of God is not in word but in power.”
+          <span class="scripture-ref">— 1 Corinthians 4:20 (NKJV)</span>
+        </div>
+
+        <p>
+          Christ completely transformed my mindset. Embracing life as a stay-at-home wife and mother does not mean losing who you are—it means stepping into a new purpose.
+        </p>
+
+        <div class="scripture-box">
+          “Therefore, if anyone is in Christ, he is a new creation; old things have passed away; behold, all things have become new.”
+          <span class="scripture-ref">— 2 Corinthians 5:17 (NKJV)</span>
+        </div>
+
+        <p>
+          This is the story of how <strong>Squishy Tycoon</strong> was born—out of my love for my husband, my children, squishies, fidgets, and above all, Christ Jesus.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="connect">
+    <h2>Get Connected With Squishy Tycoon</h2>
+    <p class="connect-intro">
+      Follow along on all our platforms for new squishy drops, fidget reviews, and behind-the-scenes updates!
+    </p>
+    <div class="social-grid">
+      <a href="https://www.youtube.com/@Squishy_Tycoon?sub_confirmation=1" target="_blank" rel="noopener noreferrer" class="social-btn">
+        <span>▶️</span> YouTube (@Squishy_Tycoon)
+      </a>
+      <a href="https://www.instagram.com/squishytycoon?cnvx=N2poYWd2bzltODk%3D&utm_source=qr" target="_blank" rel="noopener noreferrer" class="social-btn">
+        <span>📸</span> Instagram (@squishytycoon)
+      </a>
+      <a href="https://www.tiktok.com/@squishytycoon" target="_blank" rel="noopener noreferrer" class="social-btn">
+        <span>🎵</span> TikTok (@squishytycoon)
+      </a>
+      <a href="https://www.facebook.com/share/1HdoS1i5W6/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="social-btn">
+        <span>👍</span> Facebook (Squishy Tycoon)
+      </a>
+    </div>
+  </section>
+
+  <section id="youtube">
+    <h2>Watch on YouTube</h2>
+    <div class="youtube-box">
+      <h3>🎬 New Toy Hauls, Squish Tests &amp; Fidget Reviews!</h3>
+      <p>Subscribe to see classic squishies, trendy new arrivals, and behind-the-scenes business updates.</p>
+      <a href="https://www.youtube.com/@Squishy_Tycoon?sub_confirmation=1" target="_blank" rel="noopener noreferrer" class="btn">Visit @Squishy_Tycoon on YouTube</a>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Get in Touch</h2>
+    <form class="contact-form" onsubmit="event.preventDefault(); alert('Thanks for messaging Squishy Tycoon!');">
+      <input type="text" placeholder="Your Name" required />
+      <input type="email" placeholder="Your Email" required />
+      <textarea rows="4" placeholder="Collabs, toy requests, or questions..." required></textarea>
+      <button type="submit" class="btn">Send Message</button>
+    </form>
+  </section>
+
+  <footer>
+    <p>© 2026 Squishy Tycoon. All Rights Reserved.</p>
+  </footer>
+
+</body>
+</html>
